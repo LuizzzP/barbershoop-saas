@@ -21,13 +21,15 @@ import com.barbershop.entities.User;
 import com.barbershop.entities.WorkShift;
 import com.barbershop.enums.AppointmentStatus;
 import com.barbershop.enums.ClientType;
+import com.barbershop.repositories.BarbershopRepository;
+import com.barbershop.repositories.UserRepository;
 import com.barbershop.services.BarbershopService;
 import com.barbershop.services.UserService;
 
 public class AuthMenu {
 	private final Scanner sc = new Scanner(System.in);
-	private final UserService userService = new UserService();
-	private final BarbershopService barbershopService = new BarbershopService();
+	private final UserService userService = new UserService(new UserRepository());
+	private final BarbershopService barbershopService = new BarbershopService(new BarbershopRepository());
 	private User user;
 	
 	public AuthMenu() {}
@@ -105,7 +107,11 @@ public class AuthMenu {
 		char cOrP = sc.next().charAt(0);
 		sc.nextLine();
 		try {
-			userService.registerUser(email, name, password, cOrP);
+			ClientType type;
+			if(cOrP == 'c' || cOrP == 'C') type = ClientType.CLIENT;
+			else if(cOrP == 'p' || cOrP == 'P') type = ClientType.PROFESSIONAL;
+			else throw new IllegalArgumentException("Digite 'c' para cliente ou 'p' para profissional.");
+			userService.registerUser(email, name, password, type);
 			user = userService.loginUser(email, password);
 			System.out.println("Bem vindo(a) " + user.getName() + "!");
 			redirectingToMenu();
@@ -172,7 +178,7 @@ public class AuthMenu {
 	public void appointmentMenu() {
 		System.out.println(stringLoggedUser());
 		System.out.println("--- AGENDA ---");
-		List<Appointment> listAppointments = userService.getProfessionalListTotalAppointments((ProfessionalUser) user);
+		List<Appointment> listAppointments = barbershopService.getProfessionalListTotalAppointments((ProfessionalUser) user);
 		for(int i = 0; i < listAppointments.size(); i++) {
 			Appointment appointment = listAppointments.get(i);
 			System.out.println(i + 1

@@ -33,3 +33,6 @@ target/
 
 # Java
 *.class
+
+*.db
+validacao/validacao_resultado.txt

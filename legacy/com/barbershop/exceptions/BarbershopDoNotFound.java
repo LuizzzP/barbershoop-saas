@@ -1,14 +1,12 @@
 package com.barbershop.exceptions;
 
-public class WrongPasswordException extends RuntimeException{
-	
+public class BarbershopDoNotFound extends RuntimeException{
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 
-	public WrongPasswordException(String message) {
+	public BarbershopDoNotFound(String message) {
 		super(message);
 	}
-
 }

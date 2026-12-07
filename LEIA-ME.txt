@@ -1,0 +1,17 @@
+COMO RODAR (versao final)
+
+1) API (Spring Boot + SQLite) - porta 8080
+   Na pasta do projeto:  mvn spring-boot:run     (ou rode BarbershopApplication pela IDE)
+   O arquivo barbearia.db e criado sozinho na primeira execucao.
+
+2) Cliente web PHP - porta 8000
+   cd cliente-php
+   php -S localhost:8000
+   Abra http://localhost:8000
+
+3) Validacao automatica (GET/POST/PUT/DELETE) com a API ligada
+   cd validacao
+   java ValidarApi.java
+   Gera validacao_resultado.txt (tire print do terminal para o relatorio).
+
+A pasta legacy/ guarda o codigo antigo de console, so para referencia (nao compila junto).

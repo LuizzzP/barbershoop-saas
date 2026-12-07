@@ -12,8 +12,8 @@ public class ProfessionalUser extends User{
 		super();
 	}
 
-	public ProfessionalUser(long id, String email, String name, String passwordHash, ClientType type) {
-		super(id, email, name, passwordHash, type);
+	public ProfessionalUser(long id, String email, String name, String passwordHash) {
+		super(id, email, name, passwordHash, ClientType.PROFESSIONAL);
 	}
 	
 	public void addShop(Shop shop) {

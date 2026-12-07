@@ -1,10 +1,15 @@
 package com.barbershop.repositories;
 
+
+import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.List;
 
 import com.barbershop.entities.Shop;
-import com.barbershop.entities.User;
+
+
+
+@Repository
 
 public class BarbershopRepository {
 	private List<Shop> shopList = new ArrayList<>();
