@@ -7,8 +7,8 @@ public class ClientUser extends User{
 	
 	
 	
-	public ClientUser(long id, String email, String name, String passwordHash, ClientType type) {
-		super(id, email, name, passwordHash, type);
+	public ClientUser(long id, String email, String name, String passwordHash) {
+		super(id, email, name, passwordHash, ClientType.CLIENT);
 	}
 	
 	

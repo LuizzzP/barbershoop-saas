@@ -1,12 +1,14 @@
 package com.barbershop.exceptions;
 
-public class EmailDoesNotExistException extends RuntimeException{
+public class InvalidCredentialsException extends RuntimeException {
+
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 
-	public EmailDoesNotExistException(String message) {
+	public InvalidCredentialsException(String message) {
 		super(message);
 	}
+
 }
